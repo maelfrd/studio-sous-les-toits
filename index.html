@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio sous les toits — Paris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FAF6F0;
+      --gold:  #B8924A;
+      --gold-light: #D4AE73;
+      --dark:  #1C1410;
+      --text:  #2E2218;
+      --muted: #7A6A58;
+      --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      padding: 1rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+      background: rgba(250,246,240,0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(184,146,74,0.2);
+    }
+    .nav-logo { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; color:var(--gold); letter-spacing:0.03em; }
+    .nav-links { display:flex; gap:1.8rem; list-style:none; }
+    .nav-links a { font-size:0.75rem; font-weight:600; text-decoration:none; color:var(--text); letter-spacing:0.1em; text-transform:uppercase; transition:color .2s; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-tel { font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--gold); font-weight:600; text-decoration:none; transition:opacity .2s; }
+    .nav-tel:hover { opacity:.7; }
+
+    /* ── HERO ── */
+    .hero { height:100vh; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; background-image:url('photos/hero.jpg'); background-size:cover; background-position:center 20%; }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(28,20,16,.15) 0%, rgba(28,20,16,.6) 100%); }
+    .hero-content { position:relative; text-align:center; color:white; padding:0 2rem; }
+    .hero-eyebrow { font-size:0.72rem; font-weight:600; letter-spacing:0.28em; text-transform:uppercase; margin-bottom:1.4rem; opacity:.7; }
+    .hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,8vw,6.5rem); font-weight:300; line-height:1.08; margin-bottom:1.2rem; }
+    .hero-title em { font-style:italic; color:var(--gold-light); }
+    .hero-sub { font-size:1rem; font-weight:300; opacity:.85; letter-spacing:0.04em; margin-bottom:3rem; }
+    .hero-cta { display:inline-block; background:var(--gold); color:white; text-decoration:none; padding:.9rem 2.4rem; font-size:0.78rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; border-radius:2px; transition:background .2s,transform .2s; }
+    .hero-cta:hover { background:#9E7C38; transform:translateY(-2px); }
+    .scroll-hint { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); color:white; opacity:.45; font-size:0.7rem; letter-spacing:.2em; text-transform:uppercase; animation:bob 2.4s infinite; }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* ── SECTION GÉNÉRIQUE ── */
+    .section-wrap { padding:5.5rem 3rem; max-width:1160px; margin:0 auto; }
+    .section-label { font-size:0.7rem; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); margin-bottom:.9rem; }
+    .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3rem); font-weight:400; line-height:1.2; color:var(--dark); margin-bottom:2rem; }
+
+    /* ── VUE TOUR EIFFEL (hero bis) ── */
+    .vue-section { background:var(--dark); padding:5rem 3rem; }
+    .vue-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; }
+    .vue-text .section-label { color:var(--gold-light); }
+    .vue-text .section-title { color:white; }
+    .vue-text p { color:rgba(255,255,255,.6); font-weight:300; line-height:1.9; margin-bottom:1rem; font-size:1rem; }
+    .vue-photos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .vue-photos .p { border-radius:4px; overflow:hidden; cursor:pointer; }
+    .vue-photos .p img { width:100%; display:block; transition:transform .4s,opacity .3s; }
+    .vue-photos .p:hover img { transform:scale(1.04); opacity:.88; }
+    .vue-photos .p:first-child { grid-column:1/3; max-height:320px; overflow:hidden; }
+    .vue-photos .p:first-child img { height:320px; object-fit:cover; object-position:center 30%; }
+
+    /* ── PRÉSENTATION INTÉRIEUR ── */
+    .desc-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .desc-text p { color:var(--muted); line-height:1.9; margin-bottom:1rem; font-weight:300; font-size:1rem; }
+    .desc-img { aspect-ratio:3/4; border-radius:6px; overflow:hidden; background-image:url('photos/studio-01.jpg'); background-size:cover; background-position:center; }
+    .stats { display:flex; gap:2rem; margin-top:2.5rem; padding-top:2rem; border-top:1px solid rgba(184,146,74,.2); flex-wrap:wrap; }
+    .stat-num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:600; color:var(--gold); line-height:1; }
+    .stat-lbl { font-size:.7rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-top:.25rem; }
+
+    /* ── GALERIES PAR SECTIONS ── */
+    .gallery-section { padding:4.5rem 3rem; }
+    .gallery-section.bg-dark { background:var(--dark); }
+    .gallery-section.bg-warm { background:#1E1710; }
+    .gallery-section.bg-mid  { background:#141008; }
+
+    .coin-header { max-width:1160px; margin:0 auto 2.5rem; display:flex; align-items:baseline; gap:1.2rem; flex-wrap:wrap; }
+    .coin-emoji { font-size:2rem; }
+    .coin-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:400; color:white; }
+    .coin-sub { font-size:.75rem; color:rgba(255,255,255,.38); letter-spacing:.1em; text-transform:uppercase; margin-left:auto; }
+
+    .photo-grid { max-width:1160px; margin:0 auto; columns:3; column-gap:10px; }
+    .photo-grid .p { break-inside:avoid; margin-bottom:10px; border-radius:4px; overflow:hidden; cursor:pointer; display:block; }
+    .photo-grid .p img { width:100%; display:block; transition:transform .4s,opacity .3s; }
+    .photo-grid .p:hover img { transform:scale(1.03); opacity:.88; }
+
+    /* ── INVENTAIRE ÉQUIPEMENTS ── */
+    .equip-section { padding:5rem 3rem; background:var(--cream); }
+    .equip-inner { max-width:1160px; margin:0 auto; }
+    .equip-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-top:2.5rem; }
+    .equip-photos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .equip-photos .p { border-radius:4px; overflow:hidden; cursor:pointer; }
+    .equip-photos .p img { width:100%; display:block; transition:transform .4s; }
+    .equip-photos .p:hover img { transform:scale(1.03); }
+    .equip-photos .p:first-child { grid-column:1/3; }
+
+    .inventory { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+    .inv-card { background:white; border:1px solid rgba(184,146,74,.15); border-radius:8px; padding:1rem 1.1rem; display:flex; align-items:center; gap:.9rem; transition:border-color .2s; }
+    .inv-card:hover { border-color:var(--gold); }
+    .inv-ico { font-size:1.3rem; min-width:1.6rem; }
+    .inv-name { font-weight:600; font-size:.84rem; color:var(--dark); }
+    .inv-qty { font-size:.72rem; color:var(--muted); margin-top:.1rem; }
+
+    /* ── LOCALISATION ── */
+    .loc-section { background:var(--dark); padding:5rem 3rem; }
+    .loc-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+    .loc-text .section-label { color:var(--gold-light); }
+    .loc-text .section-title { color:white; }
+    .loc-text p { color:rgba(255,255,255,.58); font-weight:300; line-height:1.9; margin-bottom:1.5rem; }
+    .metro-list { list-style:none; display:flex; flex-direction:column; gap:.7rem; }
+    .metro-item { display:flex; align-items:center; gap:.9rem; }
+    .metro-badge { display:inline-flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%; font-weight:700; font-size:.8rem; color:white; flex-shrink:0; }
+    .m6  { background:#E3051B; }
+    .m8  { background:#CE82B8; }
+    .m10 { background:#C9A315; }
+    .metro-name { color:rgba(255,255,255,.8); font-size:.9rem; font-weight:600; }
+    .metro-dist { color:rgba(255,255,255,.4); font-size:.78rem; margin-left:auto; }
+
+    .loc-highlights { display:flex; flex-direction:column; gap:1.2rem; margin-top:1rem; }
+    .loc-card { background:rgba(255,255,255,.05); border:1px solid rgba(184,146,74,.2); border-radius:8px; padding:1.4rem; }
+    .loc-card-icon { font-size:1.6rem; margin-bottom:.5rem; }
+    .loc-card-title { font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:white; margin-bottom:.3rem; }
+    .loc-card-text { font-size:.82rem; color:rgba(255,255,255,.5); line-height:1.7; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,.93); z-index:500; align-items:center; justify-content:center; }
+    .lightbox.active { display:flex; }
+    .lightbox img { max-width:90vw; max-height:90vh; border-radius:4px; object-fit:contain; }
+    .lightbox-close { position:absolute; top:1.5rem; right:2rem; color:white; font-size:2.2rem; cursor:pointer; opacity:.55; background:none; border:none; }
+    .lightbox-close:hover { opacity:1; }
+    .lightbox-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.1); border:none; color:white; font-size:2.5rem; width:3.5rem; height:3.5rem; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+    .lightbox-nav:hover { background:rgba(255,255,255,.25); }
+    .lightbox-nav.prev { left:1.5rem; }
+    .lightbox-nav.next { right:1.5rem; }
+    .lightbox-counter { position:absolute; bottom:1.5rem; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.4); font-size:.78rem; }
+
+    /* ── CONTACT ── */
+    .contact-wrap { background:linear-gradient(135deg,#B8924A 0%,#1C1410 100%); padding:7rem 3rem; text-align:center; }
+    .contact-inner { max-width:680px; margin:0 auto; }
+    .contact-wrap .section-label { color:rgba(255,220,160,.8); }
+    .contact-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3.6rem); font-weight:300; color:white; margin-bottom:.8rem; line-height:1.2; }
+    .contact-sub { color:rgba(255,255,255,.68); font-weight:300; margin-bottom:3rem; }
+    .phone-link { display:inline-flex; flex-direction:column; align-items:center; gap:.4rem; text-decoration:none; transition:transform .2s; }
+    .phone-link:hover { transform:scale(1.04); }
+    .phone-top { font-size:.7rem; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+    .phone-num { font-family:'Cormorant Garamond',serif; font-size:clamp(2.8rem,6vw,5rem); font-weight:600; color:white; line-height:1; }
+    .contact-note { margin-top:2rem; font-size:.8rem; color:rgba(255,255,255,.38); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--dark); text-align:center; padding:1.8rem; color:rgba(255,255,255,.2); font-size:.76rem; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      nav { padding:1rem 1.5rem; }
+      .nav-links { display:none; }
+      .vue-inner, .desc-grid, .equip-layout, .loc-inner { grid-template-columns:1fr; gap:2rem; }
+      .vue-photos { grid-template-columns:1fr 1fr; }
+      .section-wrap, .gallery-section, .equip-section, .loc-section { padding:3.5rem 1.2rem; }
+      .photo-grid { columns:2; }
+      .inventory { grid-template-columns:1fr; }
+      .vue-photos .p:first-child img { height:220px; }
+    }
+    @media(max-width:500px) {
+      .photo-grid { columns:1; }
+      .equip-photos { grid-template-columns:1fr; }
+      .equip-photos .p:first-child { grid-column:auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav prev" onclick="changePhoto(-1)">‹</button>
+  <img src="" id="lb-img" alt="">
+  <button class="lightbox-nav next" onclick="changePhoto(1)">›</button>
+  <div class="lightbox-counter" id="lb-counter"></div>
+</div>
+
+<nav>
+  <span class="nav-logo">Studio sous les toits</span>
+  <ul class="nav-links">
+    <li><a href="#vue">La Vue</a></li>
+    <li><a href="#studio">Le Studio</a></li>
+    <li><a href="#cuisine">Cuisine</a></li>
+    <li><a href="#sdb">Salle de bain</a></li>
+    <li><a href="#localisation">Localisation</a></li>
+  </ul>
+  <a href="tel:+33663911949" class="nav-tel">06 63 91 19 49</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Studio · Paris · Vue sur les toits</p>
+    <h1 class="hero-title">Studio<br>sous les <em>toits de Paris</em></h1>
+    <p class="hero-sub">Un studio entièrement rénové, au dernier étage, avec vue sur les toits parisiens</p>
+    <a href="#contact" class="hero-cta">Nous contacter</a>
+  </div>
+  <p class="scroll-hint">↓ Découvrir</p>
+</div>
+
+<div class="section-wrap" id="presentation">
+  <div class="desc-grid">
+    <div>
+      <p class="section-label">Le studio</p>
+      <h2 class="section-title">Un pied-à-terre<br>parisien d'exception</h2>
+      <div class="desc-text">
+        <p>Situé au dernier étage d&#x27;un bel immeuble parisien, ce studio entièrement rénové offre une vue dégagée sur les toits de Paris.</p>
+        <p>Il comprend une pièce principale lumineuse avec lit, coin repas et rangements, une cuisine équipée, et une salle d&#x27;eau avec douche à l&#x27;italienne.</p>
+        <p>Adresse et accès métro : X.</p>
+      </div>
+      <div class="stats">
+        <div><div class="stat-num">🏙️</div><div class="stat-lbl">Vue sur les toits</div></div>
+        <div><div class="stat-num">M?</div><div class="stat-lbl">À X min à pied</div></div>
+        <div><div class="stat-num">X€</div><div class="stat-lbl">/ mois</div></div>
+        <div><div class="stat-num">~Xm²</div><div class="stat-lbl">Surface</div></div>
+      </div>
+    </div>
+    <div class="desc-img"></div>
+  </div>
+</div>
+
+<div class="vue-section" id="vue">
+  <div class="vue-inner">
+    <div class="vue-text">
+      <p class="section-label">La Vue</p>
+      <h2 class="section-title">Les toits de Paris<br>depuis votre fenêtre</h2>
+        <p>Depuis la fenêtre, les toits en zinc et les cheminées parisiennes s&#x27;étendent à perte de vue — un décor typiquement parisien, matin et soir.</p>
+    </div>
+    <div class="vue-photos">
+    <div class="p" onclick="openLightbox('vue',0)"><img src="photos/vue-01.jpg" alt="Vue" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('vue',1)"><img src="photos/vue-02.jpg" alt="Vue" loading="lazy"></div>
+    </div>
+  </div>
+</div>
+<div class="gallery-section bg-dark" id="studio">
+  <div class="coin-header">
+    <span class="coin-emoji">🏠</span>
+    <h2 class="coin-title">Le Studio</h2>
+    <span class="coin-sub">Pièce principale · Lit · Coin repas · Rangements</span>
+  </div>
+  <div class="photo-grid">
+    <div class="p" onclick="openLightbox('studio',0)"><img src="photos/studio-01.jpg" alt="Le Studio" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('studio',1)"><img src="photos/studio-02.jpg" alt="Le Studio" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('studio',2)"><img src="photos/studio-03.jpg" alt="Le Studio" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('studio',3)"><img src="photos/studio-04.jpg" alt="Le Studio" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('studio',4)"><img src="photos/studio-05.jpg" alt="Le Studio" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('studio',5)"><img src="photos/studio-06.jpg" alt="Le Studio" loading="lazy"></div>
+  </div>
+</div>
+<div class="gallery-section bg-warm" id="cuisine">
+  <div class="coin-header">
+    <span class="coin-emoji">🍳</span>
+    <h2 class="coin-title">La Cuisine</h2>
+    <span class="coin-sub">Équipée · Micro-ondes · Réfrigérateur · Plaques</span>
+  </div>
+  <div class="photo-grid">
+    <div class="p" onclick="openLightbox('cuisine',0)"><img src="photos/cuisine-01.jpg" alt="La Cuisine" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('cuisine',1)"><img src="photos/cuisine-02.jpg" alt="La Cuisine" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('cuisine',2)"><img src="photos/cuisine-03.jpg" alt="La Cuisine" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('cuisine',3)"><img src="photos/cuisine-04.jpg" alt="La Cuisine" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('cuisine',4)"><img src="photos/cuisine-05.jpg" alt="La Cuisine" loading="lazy"></div>
+  </div>
+</div>
+<div class="gallery-section bg-mid" id="sdb">
+  <div class="coin-header">
+    <span class="coin-emoji">🚿</span>
+    <h2 class="coin-title">Salle de bain</h2>
+    <span class="coin-sub">Douche à l&#x27;italienne · Vasque · Sèche-serviettes</span>
+  </div>
+  <div class="photo-grid">
+    <div class="p" onclick="openLightbox('sdb',0)"><img src="photos/sdb-01.jpg" alt="Salle de bain" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('sdb',1)"><img src="photos/sdb-02.jpg" alt="Salle de bain" loading="lazy"></div>
+    <div class="p" onclick="openLightbox('sdb',2)"><img src="photos/sdb-03.jpg" alt="Salle de bain" loading="lazy"></div>
+  </div>
+</div>
+
+<div class="loc-section" id="localisation">
+  <div class="loc-inner">
+    <div class="loc-text">
+      <p class="section-label">Localisation</p>
+      <h2 class="section-title">X,<br>Paris</h2>
+      <p>Au cœur de Paris, dans un immeuble haussmannien classique.</p>
+      <ul class="metro-list" style="margin-bottom:2rem;">
+        <li class="metro-item">
+          <span class="metro-badge" style="background:#7A6A58">?</span>
+          <span class="metro-name">Station X</span>
+          <span class="metro-dist">~X min à pied</span>
+        </li>
+      </ul>
+    </div>
+    <div class="loc-highlights">
+      <div class="loc-card">
+        <div class="loc-card-icon">🛒</div>
+        <div class="loc-card-title">Commerces &amp; restaurants</div>
+        <div class="loc-card-text">Boulangeries, supermarchés et restaurants à deux pas — tout à portée de main.</div>
+      </div>
+      <div class="loc-card">
+        <div class="loc-card-icon">🚇</div>
+        <div class="loc-card-title">Accès transports</div>
+        <div class="loc-card-text">Métro et bus à proximité.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Réservation directe</p>
+    <h2 class="contact-title">Intéressé par<br>ce studio parisien ?</h2>
+    <p class="contact-sub">Contactez-nous directement pour les disponibilités et les conditions — sans intermédiaire, sans commission.</p>
+    <a href="tel:+33663911949" class="phone-link">
+      <span class="phone-top">Appelez-nous</span>
+      <span class="phone-num">06 63 91 19 49</span>
+    </a>
+    <p class="contact-note">Disponible tous les jours · Réponse rapide garantie</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 · Studio sous les toits · Paris · Location directe</p>
+</footer>
+
+<script>
+  const catalogue = {"vue": ["photos/vue-01.jpg", "photos/vue-02.jpg"], "studio": ["photos/studio-01.jpg", "photos/studio-02.jpg", "photos/studio-03.jpg", "photos/studio-04.jpg", "photos/studio-05.jpg", "photos/studio-06.jpg"], "cuisine": ["photos/cuisine-01.jpg", "photos/cuisine-02.jpg", "photos/cuisine-03.jpg", "photos/cuisine-04.jpg", "photos/cuisine-05.jpg"], "equip": [], "sdb": ["photos/sdb-01.jpg", "photos/sdb-02.jpg", "photos/sdb-03.jpg"]};
+  let currentSection = null, currentIndex = 0;
+
+  function openLightbox(section, index) {
+    currentSection = section; currentIndex = index;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function updateLightbox() {
+    const photos = catalogue[currentSection];
+    document.getElementById('lb-img').src = photos[currentIndex];
+    document.getElementById('lb-counter').textContent = (currentIndex+1)+' / '+photos.length;
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function changePhoto(dir) {
+    const photos = catalogue[currentSection];
+    currentIndex = (currentIndex + dir + photos.length) % photos.length;
+    updateLightbox();
+  }
+  document.getElementById('lightbox').addEventListener('click', e => { if(e.target===e.currentTarget) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if(!document.getElementById('lightbox').classList.contains('active')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') changePhoto(-1);
+    if(e.key==='ArrowRight') changePhoto(1);
+  });
+</script>
+</body>
+</html>
